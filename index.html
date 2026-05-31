@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khai Mukk Schop</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Arial',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ffd6e7,#ffc0cb,#ffb6d9);
+    min-height:100vh;
+    padding:20px;
+}
+
+header{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+}
+
+header h1{
+    font-size:50px;
+    text-shadow:3px 3px 10px rgba(0,0,0,.2);
+}
+
+header p{
+    font-size:18px;
+}
+
+.cute{
+    font-size:50px;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+h2{
+    color:#ff1493;
+    margin-bottom:10px;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    border:2px solid #ffc0cb;
+    border-radius:15px;
+    padding:15px;
+    font-size:16px;
+    resize:none;
+    margin-bottom:20px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th{
+    background:#ff69b4;
+    color:white;
+    padding:12px;
+}
+
+td{
+    border:1px solid #ffd1dc;
+    padding:10px;
+    text-align:center;
+}
+
+tr:nth-child(even){
+    background:#fff5f8;
+}
+
+button{
+    border:none;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    font-weight:bold;
+}
+
+.pay{
+    background:#ff69b4;
+}
+
+.send{
+    background:#87cefa;
+}
+
+footer{
+    text-align:center;
+    margin-top:20px;
+    color:#ff1493;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="cute">🐰🌸🧸🎀💖</div>
+    <h1>Khai Mukk Schop</h1>
+    <p>ร้านน่ารักสีชมพู ยินดีต้อนรับค่ะ 💕</p>
+</header>
+
+<div class="container">
+
+    <h2>📝 ข้อความร้าน</h2>
+
+    <textarea id="note"
+    placeholder="พิมพ์ข้อความที่นี่..."></textarea>
+
+    <h2>📋 ตารางงานลูกค้า</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ลำดับ</th>
+                <th>ชื่อลูกค้า</th>
+                <th>รายละเอียดงาน</th>
+                <th>ชำระเงิน</th>
+                <th>ส่งงาน</th>
+            </tr>
+        </thead>
+
+        <tbody id="tb"></tbody>
+
+    </table>
+
+</div>
+
+<footer>
+💖 Khai Mukk Schop © 2026 💖
+</footer>
+
+<script>
+
+const tb = document.getElementById("tb");
+
+// สร้าง 200 แถว
+for(let i=1;i<=200;i++){
+
+    let tr = document.createElement("tr");
+
+    tr.innerHTML = `
+        <td>${i}</td>
+
+        <td contenteditable="true">
+            ลูกค้า ${i}
+        </td>
+
+        <td contenteditable="true">
+            รายละเอียดงาน
+        </td>
+
+        <td>
+            <button
+            class="pay"
+            onclick="togglePay(this)">
+            ยังไม่ชำระ
+            </button>
+        </td>
+
+        <td>
+            <button
+            class="send"
+            onclick="toggleSend(this)">
+            ยังไม่ส่ง
+            </button>
+        </td>
+    `;
+
+    tb.appendChild(tr);
+}
+
+// สถานะชำระเงิน
+function togglePay(btn){
+
+    if(btn.innerText==="ยังไม่ชำระ"){
+
+        btn.innerText="ชำระแล้ว";
+        btn.style.background="#32CD32";
+
+    }else{
+
+        btn.innerText="ยังไม่ชำระ";
+        btn.style.background="#ff69b4";
+
+    }
+
+}
+
+// สถานะส่งงาน
+function toggleSend(btn){
+
+    if(btn.innerText==="ยังไม่ส่ง"){
+
+        btn.innerText="ส่งแล้ว";
+        btn.style.background="#32CD32";
+
+    }else{
+
+        btn.innerText="ยังไม่ส่ง";
+        btn.style.background="#87cefa";
+
+    }
+
+}
+
+</script>
+
+</body>
+  </html>
